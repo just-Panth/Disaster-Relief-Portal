@@ -1,0 +1,77 @@
+# Backend Integration Rules & Context
+
+This document tracks the business logic, ID generation protocols, and workflow rules given for the disaster relief system's backend integration.
+
+## 1. Relief Camp ID Generation Protocol & State Codes mapping
+When a **New Relief Camp** is registered, the frontend provides the full "State" name. The backend is responsible for automatically generating and assigning their *Relief Camp ID* using the following convention:
+- **Format:** `[STATE_CODE][SEQUENCE_NUMBER]`
+- **Generation Logic:** 
+  - The State Name is parsed into a unique State Code.
+  - An incrementing sequence number is appended based on existing camps in that state (e.g., `01` for the first camp, `02` for the second).
+
+**Complete State and UT Codes Mapping:**
+*States:*
+- Andhra Pradesh: `ANP`
+- Arunachal Pradesh: `ARP`
+- Assam: `AS`
+- Bihar: `BR`
+- Chhattisgarh: `CG`
+- Goa: `GA`
+- Gujarat: `GJ`
+- Haryana: `HR`
+- Himachal Pradesh: `HP`
+- Jharkhand: `JH`
+- Karnataka: `KA`
+- Kerala: `KL`
+- Madhya Pradesh: `MP`
+- Maharashtra: `MH`
+- Manipur: `MN`
+- Meghalaya: `ML`
+- Mizoram: `MZ`
+- Nagaland: `NL`
+- Odisha: `OD`
+- Punjab: `PB`
+- Rajasthan: `RJ`
+- Sikkim: `SK`
+- Tamil Nadu: `TN`
+- Telangana: `TG`
+- Tripura: `TP`
+- Uttar Pradesh: `UP`
+- Uttarakhand: `UK`
+- West Bengal: `WB`
+
+*Union Territories:*
+- Andaman and Nicobar Islands: `AN`
+- Chandigarh: `CH`
+- Dadra and Nagar Haveli and Daman and Diu: `DD`
+- Delhi: `DL`
+- Jammu and Kashmir: `JK`
+- Ladakh: `LA`
+- Lakshadweep: `LD`
+- Puducherry: `PY`
+
+## 2. Admin Approval Workflow
+
+Not all registrations or resource requests flow directly into the active system. Some must funnel through an approval pipeline via the **"Request Section"** in the **Admin Dashboard**.
+
+**Entities Requiring Approval:**
+1. **New Relief Camps Registrations** 
+2. **Volunteer Registrations** 
+3. **Resource Requests** (from Relief Camp / Volunteer Dashboard)
+
+**Workflow & Database Handling:**
+- **Initial State:** When these entities are submitted, they route directly to the Admin Dashboard's Request Section. They remain completely pending and inactive.
+- **On Admin Approval:** 
+  - **Relief Camp / Volunteer Requests:** The backend creates new entries in the respective **Relief Camp Table** or **Volunteer Table**. Their IDs get generated. This instantly updates all pages referencing these tables.
+  - **Resource Requests:** The backend approves the request and updates the **Resource Allocation Table**.
+
+## 3. Dummy Data Deprecation
+Currently, frontend UI development utilizes local dummy datasets (e.g. `allocationData.js`, `campData.js`, `disasterData.js`). 
+- **Rule:** When the backend connection is integrated, all these `.js` files will be permanently discarded and replaced with live active backend REST calls.
+
+## 4. UI Rendering Conventions
+- **Latest Disasters on Home Page:** The most recent disaster displayed on the Home Page must be colored based on its severity level.
+  - `Extreme` -> Black
+  - `High` -> Red
+  - `Medium` -> Yellow
+  - `Low` -> Green
