@@ -1,19 +1,42 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import UpdateDisasterModal from "./UpdateDisasterModal";
-import { getDisasters, addDisaster, removeDisaster } from "../../services/adminService";
+import {
+  getDisasters,
+  addDisaster,
+  removeDisaster,
+} from "../../services/adminService";
 
 function Disasters() {
-
-  const [disasters, setDisasters] = useState(getDisasters());
+  const [disasters, setDisasters] = useState([]);
   const [showModal, setShowModal] = useState(false);
 
-  const handleAddDisaster = (data) => {
-    const updated = addDisaster(data);
+  // ✅ FIX: async inside effect
+  useEffect(() => {
+    const loadData = async () => {
+      try {
+        const data = await getDisasters();
+        setDisasters(Array.isArray(data) ? data : []);
+      } catch (err) {
+        console.error(err);
+      }
+    };
+
+    loadData();
+  }, []);
+
+  // ✅ ADD
+  const handleAddDisaster = async (data) => {
+    await addDisaster(data);
+
+    const updated = await getDisasters(); // re-fetch
     setDisasters(updated);
   };
 
-  const handleRemoveDisaster = (id) => {
-    const updated = removeDisaster(id);
+  // ✅ DELETE
+  const handleRemoveDisaster = async (id) => {
+    await removeDisaster(id);
+
+    const updated = await getDisasters();
     setDisasters(updated);
   };
 
@@ -21,11 +44,7 @@ function Disasters() {
     <div>
       <div style={styles.header}>
         <h2>Disaster Database</h2>
-
-        <button
-          onClick={() => setShowModal(true)}
-          style={styles.addBtn}
-        >
+        <button onClick={() => setShowModal(true)} style={styles.addBtn}>
           Update
         </button>
       </div>
@@ -34,9 +53,11 @@ function Disasters() {
         <thead>
           <tr>
             <th>ID</th>
-            <th>Disaster</th>
+            <th>Name</th>
             <th>Location</th>
             <th>Severity</th>
+            <th>Type</th>
+            <th>Status</th>
             <th>Date</th>
           </tr>
         </thead>
@@ -48,7 +69,9 @@ function Disasters() {
               <td>{d.title}</td>
               <td>{d.location}</td>
               <td>{d.severity}</td>
-              <td>{d.date}</td>
+              <td>{d.type}</td>
+              <td>{d.status}</td>
+              <td>{d.date ? d.date.split("T")[0] : "-"}</td>
             </tr>
           ))}
         </tbody>
@@ -70,7 +93,7 @@ const styles = {
   header: {
     display: "flex",
     justifyContent: "space-between",
-    alignItems: "center"
+    alignItems: "center",
   },
   addBtn: {
     background: "#2f3e46",
@@ -78,13 +101,13 @@ const styles = {
     border: "none",
     padding: "8px 14px",
     borderRadius: "6px",
-    cursor: "pointer"
+    cursor: "pointer",
   },
   table: {
     width: "100%",
     marginTop: "20px",
-    borderCollapse: "collapse"
-  }
+    borderCollapse: "collapse",
+  },
 };
 
 export default Disasters;

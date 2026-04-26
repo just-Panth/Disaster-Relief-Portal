@@ -1,13 +1,18 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import RemoveCampModal from "./RemoveCampModal";
 import { getCamps, removeCamp } from "../../services/adminService";
 
 function ReliefCamps() {
-  const [camps, setCamps] = useState(getCamps());
+  const [camps, setCamps] = useState([]);
   const [showModal, setShowModal] = useState(false);
 
-  const handleRemoveCamp = (id) => {
-    const updated = removeCamp(id);
+  useEffect(() => {
+    getCamps().then(setCamps);
+  }, []);
+
+  const handleRemoveCamp = async (id) => {
+    await removeCamp(id);
+    const updated = await getCamps();
     setCamps(updated);
   };
 
@@ -19,7 +24,6 @@ function ReliefCamps() {
           Update
         </button>
       </div>
-
       <table style={styles.table}>
         <thead>
           <tr>
@@ -27,9 +31,9 @@ function ReliefCamps() {
             <th>Camp Name</th>
             <th>Location</th>
             <th>Capacity</th>
+            <th>Occupied</th>
           </tr>
         </thead>
-
         <tbody>
           {camps.map((c) => (
             <tr key={c.id}>
@@ -37,11 +41,11 @@ function ReliefCamps() {
               <td>{c.name}</td>
               <td>{c.location}</td>
               <td>{c.capacity}</td>
+              <td>{c.occupied}</td>
             </tr>
           ))}
         </tbody>
       </table>
-
       {showModal && (
         <RemoveCampModal
           camps={camps}
@@ -57,7 +61,7 @@ const styles = {
   header: {
     display: "flex",
     justifyContent: "space-between",
-    alignItems: "center"
+    alignItems: "center",
   },
   updateBtn: {
     background: "#2f3e46",
@@ -65,13 +69,9 @@ const styles = {
     border: "none",
     padding: "8px 14px",
     borderRadius: "6px",
-    cursor: "pointer"
+    cursor: "pointer",
   },
-  table: {
-    width: "100%",
-    borderCollapse: "collapse",
-    marginTop: "20px"
-  }
+  table: { width: "100%", borderCollapse: "collapse", marginTop: "20px" },
 };
 
 export default ReliefCamps;

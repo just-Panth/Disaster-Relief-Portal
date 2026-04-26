@@ -15,7 +15,7 @@ const AdminDashboard = () => {
       onClick={() => setActiveTab(key)}
       style={{
         ...styles.link,
-        ...(activeTab === key ? styles.activeLink : {})
+        ...(activeTab === key ? styles.activeLink : {}),
       }}
     >
       {label}
@@ -53,7 +53,7 @@ const styles = {
   container: {
     display: "flex",
     minHeight: "100vh",
-    backgroundColor: "#f4f6f8"
+    backgroundColor: "#f4f6f8",
   },
   /* Sidebar */
   sidebar: {
@@ -63,14 +63,14 @@ const styles = {
     display: "flex",
     flexDirection: "column",
     gap: "12px",
-    boxShadow: "2px 0 10px rgba(0,0,0,0.1)"
+    boxShadow: "2px 0 10px rgba(0,0,0,0.1)",
   },
   sidebarTitle: {
     marginBottom: "20px",
     color: "#ffffff",
     fontSize: "18px",
     fontWeight: "600",
-    letterSpacing: "0.5px"
+    letterSpacing: "0.5px",
   },
   link: {
     padding: "12px 14px",
@@ -81,24 +81,24 @@ const styles = {
     cursor: "pointer",
     textAlign: "left",
     fontSize: "14px",
-    transition: "all 0.2s ease"
+    transition: "all 0.2s ease",
   },
   activeLink: {
     backgroundColor: "#cad2c5",
     color: "#1b2a2f",
-    fontWeight: "600"
+    fontWeight: "600",
   },
   /* Content */
   contentWrapper: {
     flex: 1,
-    padding: "30px"
+    padding: "30px",
   },
   contentCard: {
     backgroundColor: "#ffffff",
     borderRadius: "12px",
     padding: "30px",
     minHeight: "calc(100vh - 60px)",
-    boxShadow: "0 4px 20px rgba(0,0,0,0.08)"
-  }
+    boxShadow: "0 4px 20px rgba(0,0,0,0.08)",
+  },
 };
 export default AdminDashboard;

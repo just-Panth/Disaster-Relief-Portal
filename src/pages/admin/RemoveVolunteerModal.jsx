@@ -27,8 +27,12 @@ const RemoveVolunteerModal = ({ onClose, onRemove, volunteers }) => {
           ))}
         </select>
         <div style={styles.actions}>
-          <button onClick={onClose} style={styles.cancel}>Cancel</button>
-          <button onClick={handleRemoveSubmit} style={styles.removeBtn}>Remove</button>
+          <button onClick={onClose} style={styles.cancel}>
+            Cancel
+          </button>
+          <button onClick={handleRemoveSubmit} style={styles.removeBtn}>
+            Remove
+          </button>
         </div>
       </div>
     </div>
@@ -43,7 +47,7 @@ const styles = {
     display: "flex",
     justifyContent: "center",
     alignItems: "center",
-    zIndex: 1000
+    zIndex: 1000,
   },
   modal: {
     background: "#fff",
@@ -52,23 +56,23 @@ const styles = {
     borderRadius: "12px",
     display: "flex",
     flexDirection: "column",
-    gap: "12px"
+    gap: "12px",
   },
   input: {
     padding: "8px",
-    fontSize: "14px"
+    fontSize: "14px",
   },
   actions: {
     display: "flex",
     justifyContent: "flex-end",
-    gap: "10px"
+    gap: "10px",
   },
   cancel: {
     background: "#ccc",
     border: "none",
     padding: "8px",
     cursor: "pointer",
-    borderRadius: "4px"
+    borderRadius: "4px",
   },
   removeBtn: {
     background: "#d9534f",
@@ -76,8 +80,8 @@ const styles = {
     border: "none",
     padding: "8px 14px",
     cursor: "pointer",
-    borderRadius: "4px"
-  }
+    borderRadius: "4px",
+  },
 };
 
 export default RemoveVolunteerModal;

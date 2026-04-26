@@ -1,35 +1,21 @@
-import disasterData from "../data/disasterData";
-import resourceData from "../data/resourceData";
-import campData from "../data/campData";
-import volunteerData from "../data/volunteerData";
+const BASE = "http://localhost:5000";
 
-const DISASTER_KEY = "disasters";
-const RESOURCE_KEY = "resources";
-
-export const getDisasters = () => {
-  const stored = localStorage.getItem(DISASTER_KEY);
-
-  if (stored) return JSON.parse(stored);
-
-  // ✅ initialize if empty
-  localStorage.setItem(DISASTER_KEY, JSON.stringify(disasterData));
-  return disasterData;
+export const getDisasters = async () => {
+  const res = await fetch(`${BASE}/disasters`);
+  return await res.json();
 };
 
-export const getResources = () => {
-  const stored = localStorage.getItem(RESOURCE_KEY);
-
-  if (stored) return JSON.parse(stored);
-
-  // ✅ initialize if empty
-  localStorage.setItem(RESOURCE_KEY, JSON.stringify(resourceData));
-  return resourceData;
+export const getCamps = async () => {
+  const res = await fetch(`${BASE}/camps`);
+  return await res.json();
 };
 
-export const getCamps = () => {
-  return campData;
+export const getResources = async () => {
+  const res = await fetch(`${BASE}/resources`);
+  return await res.json();
 };
 
-export const getVolunteers = () => {
-  return volunteerData;
+export const getVolunteers = async () => {
+  const res = await fetch(`${BASE}/volunteers`);
+  return await res.json();
 };

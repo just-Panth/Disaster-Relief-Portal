@@ -1,13 +1,18 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import RemoveVolunteerModal from "./RemoveVolunteerModal";
 import { getVolunteers, removeVolunteer } from "../../services/adminService";
 
 function Volunteers() {
-  const [volunteers, setVolunteers] = useState(getVolunteers());
+  const [volunteers, setVolunteers] = useState([]);
   const [showModal, setShowModal] = useState(false);
 
-  const handleRemoveVolunteer = (id) => {
-    const updated = removeVolunteer(id);
+  useEffect(() => {
+    getVolunteers().then(setVolunteers);
+  }, []);
+
+  const handleRemoveVolunteer = async (id) => {
+    await removeVolunteer(id);
+    const updated = await getVolunteers();
     setVolunteers(updated);
   };
 
@@ -19,7 +24,6 @@ function Volunteers() {
           Update
         </button>
       </div>
-
       <table style={styles.table}>
         <thead>
           <tr>
@@ -29,7 +33,6 @@ function Volunteers() {
             <th>Status</th>
           </tr>
         </thead>
-
         <tbody>
           {volunteers.map((v) => (
             <tr key={v.id}>
@@ -41,7 +44,6 @@ function Volunteers() {
           ))}
         </tbody>
       </table>
-
       {showModal && (
         <RemoveVolunteerModal
           volunteers={volunteers}
@@ -57,7 +59,7 @@ const styles = {
   header: {
     display: "flex",
     justifyContent: "space-between",
-    alignItems: "center"
+    alignItems: "center",
   },
   updateBtn: {
     background: "#2f3e46",
@@ -65,13 +67,9 @@ const styles = {
     border: "none",
     padding: "8px 14px",
     borderRadius: "6px",
-    cursor: "pointer"
+    cursor: "pointer",
   },
-  table: {
-    width: "100%",
-    borderCollapse: "collapse",
-    marginTop: "20px"
-  }
+  table: { width: "100%", borderCollapse: "collapse", marginTop: "20px" },
 };
 
 export default Volunteers;

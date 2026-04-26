@@ -1,13 +1,16 @@
+import { useState, useEffect } from "react";
 import { getDisasters } from "../../services/userService";
 
 const UserDisasters = () => {
+  const [disasters, setDisasters] = useState([]);
 
-  const disasters = getDisasters() || [];
+  useEffect(() => {
+    getDisasters().then(setDisasters);
+  }, []);
 
   return (
     <>
       <h2>Ongoing Disasters</h2>
-
       <table style={styles.table}>
         <thead>
           <tr>
@@ -18,9 +21,7 @@ const UserDisasters = () => {
             <th>Date</th>
           </tr>
         </thead>
-
         <tbody>
-
           {disasters.length === 0 ? (
             <tr>
               <td colSpan="5">No disasters available</td>
@@ -32,11 +33,10 @@ const UserDisasters = () => {
                 <td>{d.title}</td>
                 <td>{d.location}</td>
                 <td>{d.severity}</td>
-                <td>{d.date}</td>
+                <td>{d.date ? new Date(d.date).toLocaleDateString() : "-"}</td>
               </tr>
             ))
           )}
-
         </tbody>
       </table>
     </>
@@ -48,8 +48,8 @@ const styles = {
     width: "100%",
     backgroundColor: "#fff",
     borderCollapse: "collapse",
-    marginTop: "20px"
-  }
+    marginTop: "20px",
+  },
 };
 
 export default UserDisasters;

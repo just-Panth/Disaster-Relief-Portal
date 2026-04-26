@@ -1,11 +1,10 @@
 import { useState } from "react";
 
 const AddResourceModal = ({ onClose, onAdd }) => {
-
   const [form, setForm] = useState({
     type: "",
     quantity: "",
-    unit: ""
+    unit: "",
   });
 
   const handleChange = (e) => {
@@ -13,12 +12,11 @@ const AddResourceModal = ({ onClose, onAdd }) => {
 
     setForm({
       ...form,
-      [name]: name === "quantity" ? Number(value) : value
+      [name]: name === "quantity" ? Number(value) : value,
     });
   };
 
   const handleSubmit = () => {
-
     if (!form.type || !form.quantity || !form.unit) {
       alert("Please fill all fields");
       return;
@@ -29,7 +27,7 @@ const AddResourceModal = ({ onClose, onAdd }) => {
     setForm({
       type: "",
       quantity: "",
-      unit: ""
+      unit: "",
     });
 
     onClose();
@@ -37,9 +35,7 @@ const AddResourceModal = ({ onClose, onAdd }) => {
 
   return (
     <div style={styles.overlay}>
-
       <div style={styles.modal}>
-
         <h3>Add New Resource</h3>
 
         <input
@@ -65,7 +61,6 @@ const AddResourceModal = ({ onClose, onAdd }) => {
         />
 
         <div style={styles.actions}>
-
           <button onClick={onClose} style={styles.cancel}>
             Cancel
           </button>
@@ -73,11 +68,8 @@ const AddResourceModal = ({ onClose, onAdd }) => {
           <button onClick={handleSubmit} style={styles.submit}>
             Add
           </button>
-
         </div>
-
       </div>
-
     </div>
   );
 };
@@ -89,7 +81,7 @@ const styles = {
     background: "rgba(0,0,0,0.45)",
     display: "flex",
     justifyContent: "center",
-    alignItems: "center"
+    alignItems: "center",
   },
 
   modal: {
@@ -99,32 +91,32 @@ const styles = {
     borderRadius: "12px",
     display: "flex",
     flexDirection: "column",
-    gap: "12px"
+    gap: "12px",
   },
 
   input: {
     padding: "8px",
-    fontSize: "14px"
+    fontSize: "14px",
   },
 
   actions: {
     display: "flex",
     justifyContent: "flex-end",
-    gap: "10px"
+    gap: "10px",
   },
 
   cancel: {
     background: "#ccc",
     border: "none",
-    padding: "8px"
+    padding: "8px",
   },
 
   submit: {
     background: "#2f3e46",
     color: "#fff",
     border: "none",
-    padding: "8px 14px"
-  }
+    padding: "8px 14px",
+  },
 };
 
 export default AddResourceModal;
